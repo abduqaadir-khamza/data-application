@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Data Internet Recharge App | Somali Telecoms</title>
+    <link rel="stylesheet" href="another.css">
+</head>
+<body>
+
+<div class="app-container" id="appContainer">
+    <!-- main steps container -->
+    <div class="step-card" id="step1Card">
+        <div class="header-icon">📱</div>
+        <h2>Internet Recharge</h2>
+        <p class="sub">Select your telecom operator</p>
+        <div class="operator-grid" id="operatorGrid">
+            <button data-operator="Hormuud" class="operator-btn">Hormuud</button>
+            <button data-operator="Somnet" class="operator-btn">Somnet</button>
+            <button data-operator="Somtel" class="operator-btn">Somtel</button>
+            <button data-operator="Amtel" class="operator-btn">Amtel</button>
+        </div>
+    </div>
+
+    <!-- step2 package type -->
+    <div class="step-card hidden" id="step2Card">
+        <div class="back-bar"><button class="back-btn" id="backToStep1">← Back</button></div>
+        <div class="header-icon">🎁</div>
+        <h2>Choose Package Type</h2>
+        <p class="sub" id="selectedOperatorShow"></p>
+        <div class="package-grid" id="packageGrid">
+            <button data-package="unlimited data" class="package-btn">📶 Unlimited Data</button>
+            <button data-package="unlimited data and voice" class="package-btn">📞📶 Unlimited Data + Voice</button>
+            <button data-package="Gb" class="package-btn">💾 GB (Volume)</button>
+            <button data-package="voice" class="package-btn">📞 Voice Only</button>
+            <button data-package="unlimited voice" class="package-btn">🎤 Unlimited Voice</button>
+        </div>
+    </div>
+
+    <!-- step3 bundle selection -->
+    <div class="step-card hidden" id="step3Card">
+        <div class="back-bar"><button class="back-btn" id="backToStep2">← Back</button></div>
+        <div class="header-icon">⚡</div>
+        <h2>Select Bundle</h2>
+        <p class="sub" id="bundleContext"></p>
+        <div class="bundle-list" id="bundleList"></div>
+    </div>
+
+    <!-- step4 payment method -->
+    <div class="step-card hidden" id="step4Card">
+        <div class="back-bar"><button class="back-btn" id="backToStep3">← Back</button></div>
+        <div class="header-icon">💳</div>
+        <h2>Payment Method</h2>
+        <div class="payment-grid" id="paymentGrid">
+            <button data-payment="Evcplus" class="payment-btn">💵 EVC Plus</button>
+            <button data-payment="edahab" class="payment-btn">💰 eDahab</button>
+            <button data-payment="jeep" class="payment-btn">🚙 Jeep Pay</button>
+        </div>
+    </div>
+
+    <!-- step5 phone numbers -->
+    <div class="step-card hidden" id="step5Card">
+        <div class="back-bar"><button class="back-btn" id="backToStep4">← Back</button></div>
+        <div class="header-icon">📞</div>
+        <h2>Mobile Numbers</h2>
+        <div class="form-group">
+            <label>Sender Number (Your money account)</label>
+            <input type="tel" id="senderNumber" placeholder="e.g., 61xxxxxx" maxlength="15">
+        </div>
+        <div class="form-group">
+            <label>Receiver Number (Internet data recipient)</label>
+            <input type="tel" id="receiverNumber" placeholder="e.g., 61xxxxxx" maxlength="15">
+        </div>
+        <button id="nextToPinBtn" class="primary-btn next-btn">Next ➡️</button>
+    </div>
+
+    <!-- step6 PIN verification (4 digit PIN) -->
+    <div class="step-card hidden" id="step6Card">
+        <div class="back-bar"><button class="back-btn" id="backToStep5">← Back</button></div>
+        <div class="header-icon">🔐</div>
+        <h2>Enter PIN</h2>
+        <p class="sub" id="pinPaymentMethodLabel">Payment method: </p>
+        <div class="pin-container">
+            <input type="password" id="pinInput" maxlength="4" inputmode="numeric" pattern="\d*" placeholder="****">
+            <div class="pin-message" id="pinError"></div>
+            <button id="confirmPinBtn" class="primary-btn">Bixi (Confirm)</button>
+        </div>
+    </div>
+
+    <!-- step7 success transaction -->
+    <div class="step-card hidden" id="step7Card">
+        <div class="success-icon">✅</div>
+        <h2>Transaction Successful!</h2>
+        <div class="success-details" id="successDetails"></div>
+        <button id="homeBtn" class="primary-btn home-action">🏠 Home</button>
+        <button id="newTransactionBtn" class="secondary-btn">➕ New Recharge</button>
+    </div>
+
+    <!-- transaction history & call centre fixed bottom -->
+    <div class="transaction-history-panel" id="historyPanel">
+        <div class="history-header">📋 Recent Transactions</div>
+        <div class="history-list" id="historyList">
+            <div class="empty-history">No transactions yet</div>
+        </div>
+    </div>
+    
+    <div class="call-centre" id="callCentreBtn">
+        📞 Call Centre: 772072907
+    </div>
+</div>
+
+<script src="another.js"></script>
+</body>
+</html>
